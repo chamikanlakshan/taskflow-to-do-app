@@ -5,8 +5,11 @@ function App() {
   const [task, setTask] = useState('')
 
   const [taskList, setTaskList] = useState([])
+
+  const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/api/tasks/')
+    fetch(`${API_URL}/api/tasks/`)
     .then((res) => res.json())
     .then((tasks) => setTaskList(tasks))
     }, [])
@@ -15,7 +18,7 @@ function App() {
     e.preventDefault()
     if (!task.trim()) return
     
-    fetch('http://127.0.0.1:8000/api/tasks/', {
+    fetch(`${API_URL}/api/tasks/`, {
       method: 'POST',
       headers: {'Content-Type' : 'application/json' },
       body: JSON.stringify({ title: task })
@@ -29,7 +32,7 @@ function App() {
   }
   
   function handleToggle(task) {
-    fetch(`http://127.0.0.1:8000/api/tasks/${task.id}/`, {
+    fetch(`${API_URL}/api/tasks/${task.id}/`, {
       method: 'PATCH',
       headers: { 'Content-Type' : 'application/json'
       },
@@ -43,7 +46,7 @@ function App() {
     })
   }
   function handleClearAll() {
-    fetch('http://127.0.0.1:8000/api/tasks/clear/', {
+    fetch(`${API_URL}/api/tasks/clear/`, {
       method: 'DELETE',
     }).then(() => setTaskList([]))
   }
