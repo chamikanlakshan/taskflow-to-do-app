@@ -133,5 +133,5 @@ MAILERS = {
 
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:5173',   
-    'https://taskflow-to-do-app-nine.vercel.app/',
+    'https://taskflow-to-do-app-nine.vercel.app',
 ]
