@@ -2,19 +2,28 @@
 
 A full-stack to-do list web application built with **React (Vite)** and **Django REST Framework**.
 
+**Live Demo:** [https://taskflow-to-do-app-nine.vercel.app](https://taskflow-to-do-app-nine.vercel.app)
+
+## Screenshots
+
+| Login Screen | Task List |
+| :---: | :---: |
+| ![TaskFlow Login](screenshots/taskflow_login.png) | ![TaskFlow UI](screenshots/taskflow_ui.png) |
+
 ## Features
-- Add new tasks persisted in SQLite
-- Toggle task completion status (saved across page reloads)
-- Clear all tasks at once
-- Scrollable task list with responsive Bootstrap styling
+- User accounts with JWT authentication (sign up, login, logout, 7-day tokens)
+- Separate, persistent task lists per account stored in SQLite
+- Add tasks, toggle completion with live progress badge, delete individual tasks, or clear all
+- Responsive dark-indigo glass UI with 3D card flip transition and custom scrollbar
 
 ## Tech Stack
 - **Frontend:** React, Vite, Bootstrap, CSS
-- **Backend:** Django, Django REST Framework, `django-cors-headers`, SQLite
+- **Backend:** Django, Django REST Framework, `djangorestframework-simplejwt`, `django-cors-headers`, SQLite
 
 ## Project Structure
 - `backend/` — Django REST API (`todo_api` project, `tasks` app)
 - `frontend/` — React + Vite frontend
+- `screenshots/` — App preview images
 
 ## Setup & Running Locally
 
