@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --bs-body-font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
 }
 
@@ -14,6 +15,8 @@ body {
 }
 
 #root {
+  position: relative;
+  flex-direction: column;
   width: 100%;
   min-height: 100svh;
   display: flex;

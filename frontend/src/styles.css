@@ -1,19 +1,65 @@
+/* Text Selection */
+::selection {
+  background: hsla(243, 93%, 82%, 0.35);
+  color: #ffffff;
+}
+
+/* Main Card & 3D Flip */
 .div-container {
   width: 100%;
   max-width: 560px;
   background: rgba(15, 14, 37, 0.55);
   backdrop-filter: blur(12px);
-  border: 1px solid #aba6fc33;
+  border: 1px solid hsla(243, 93%, 82%, 0.2);
   border-radius: 1.25rem;
   padding: 2rem;
   box-shadow:
-  0 20px 40px rgba(0, 0, 0, 0.3),
-  0 0 40px 0px hsla(243, 93%, 82%, 0.1);
+    0 20px 40px rgba(0, 0, 0, 0.2),
+    0 0 40px 0px hsla(243, 93%, 82%, 0.1);
   color: #ffffff;
 }
 
+.flip-scene {
+  width: 100%;
+  max-width: 560px;
+  perspective: 1200px;
+  margin: 0 auto;
+}
+
+.flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-front {
+  transform: rotateY(0deg) translateZ(0);
+}
+
+.flip-face {
+  grid-area: 1 / 1;
+  align-self: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+.flip-inner.is-flipped .flip-front,
+.flip-inner:not(.is-flipped) .flip-back {
+  pointer-events: none;
+}
+
+/* Inputs */
 .task-input {
-  background: rgba(28, 26, 71, 0.2);
+  background: hsla(243, 46%, 19%, 0.2);
   color: #ffffff;
   border: 1px solid hsla(243, 93%, 82%, 0.2);
   border-radius: 0.5rem;
@@ -36,8 +82,54 @@
     0 0 0 3px hsla(243, 93%, 82%, 0.2),
     0 0 18px hsla(243, 93%, 82%, 0.18);
 }
-.task-input::placeholder {
-  color: #2e4b74;
+
+/* Buttons & Badges */
+.auth-switch-btn {
+  color: hsl(243, 93%, 82%);
+  font-weight: 500;
+  vertical-align: baseline;
+  transition: color 0.15s ease;
+  text-decoration: none;
+}
+
+.auth-switch-btn:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.task-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  background: hsla(243, 93%, 82%, 0.15);
+  color: hsl(243, 95%, 90%);
+  border: 1px solid hsla(243, 93%, 82%, 0.25);
+  border-radius: 0.8rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.logout-btn {
+  background: hsla(243, 93%, 82%, 0.05);
+  color: hsl(243, 93%, 86%);
+  border: 1px solid hsla(243, 93%, 82%, 0.25);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.logout-btn:hover {
+  background: hsla(243, 93%, 82%, 0.15);
+  color: #ffffff;
+  border-color: hsla(243, 93%, 82%, 0.3);
+}
+
+.logout-btn:active {
+  transform: scale(0.97);
+  background: hsla(243, 93%, 82%, 0.2) !important;
+  color: #ffffff !important;
+  border-color: hsla(243, 93%, 82%, 0.4) !important;
+  box-shadow: 0 2px 10px 1px hsla(243, 93%, 82%, 0.2);
 }
 
 .add-btn {
@@ -61,11 +153,60 @@
   color: #1c1a47 !important;
 }
 
+.add-btn:disabled {
+  color: #ffffff !important;
+  opacity: 0.8;
+  border: 1px solid hsla(243, 93%, 82%, 0.2) !important;
+  cursor: not-allowed;
+}
+
+.delete-btn {
+  display: inline-flex;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.15rem;
+  line-height: 1;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.delete-btn:hover {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.15);
+}
+
+.clear-btn {
+  background: hsla(0, 59%, 34%, 0.15);
+  color: hsl(0, 91%, 74%);
+  border: 1px solid hsla(0, 91%, 71%, 0.3);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.clear-btn:hover {
+  background: rgba(243, 63, 94, 0.2);
+  color: rgb(255, 228, 231);
+  border-color: rgba(243, 63, 94, 0.4);
+}
+
+.clear-btn:active {
+  transform: scale(0.97);
+  background: rgba(243, 63, 94, 0.25) !important;
+  color: rgb(255, 228, 231) !important;
+  border-color: rgba(243, 63, 94, 0.5) !important;
+  box-shadow: 0 2px 10px rgba(243, 63, 94, 0.5);
+}
+
+/* Task List & Checkbox */
 .task-container {
-    display: flex;
-    flex-direction: column;
-    max-height: 300px;
-    overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  overflow-y: auto;
 }
 
 .task-item {
@@ -95,57 +236,29 @@
   opacity: 0.70;
 }
 
-.delete-btn {
-  display: inline-flex;
-  background: transparent;
-  border: none;
-  color: #94a3b8;
-  font-size: 1.15rem;
-  line-height: 1;
-  border-radius: 0.4rem;
+.form-check-input {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 0.25rem;
+  border: 1px solid hsla(243, 93%, 82%, 0.4);
+  background-color: rgba(255, 255, 255, 0.08);
   cursor: pointer;
-  transition: color 0.15s ease, background-color 0.15s ease;
-  align-items: center; 
-  justify-content: center;
-  padding: 0;
+  float: none;
+  margin: 0;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.delete-btn:hover {
-  color: #f87171;
-  background: rgba(248, 113, 113, 0.15);
+.form-check-input:checked {
+  background-color: hsl(243, 75%, 65%);
+  border-color: hsl(243, 75%, 65%);
 }
 
-.task-badge {
-  background: hsla(243, 93%, 82%, 0.15);
-  color: hsl(252, 95%, 85%);
-  border: 1px solid hsla(243, 93%, 82%, 0.25);
-  border-radius: 0.8rem;
-  padding: 0.3rem 0.75rem;
-  font-size: 0.85rem;
-  font-weight: 500;
+.form-check-input:focus {
+  box-shadow: 0 0 0 3px hsla(243, 93%, 82%, 0.2);
 }
 
-.clear-btn {
-  background: hsla(0, 59%, 34%, 0.15);
-  color: hsl(0, 91%, 74%);
-  border: 1px solid hsla(0, 91%, 71%, 0.3);
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.clear-btn:hover {
-  background: rgba(243, 63, 94, 0.2);
-  color: rgb(255, 228, 231);
-  border-color: rgba(243, 63, 94, 0.4);
-}
-
-.clear-btn:active { 
-  transform: scale(0.97);
-  background: rgba(243, 63, 94, 0.25) !important;
-  color: rgb(255, 228, 231) !important;
-  border-color: rgba(243, 63, 94, 0.5) !important;
-  box-shadow: 0 2px 10px rgba(243, 63, 94, 0.5);
-}
-
+/* Responsive Adjustments */
 @media (max-width: 480px) {
   .div-container {
     padding: 1.25rem;
@@ -153,31 +266,90 @@
   }
 }
 
+/* Custom Scrollbar */
 .custom-scroll {
-    /* Standard scrollbar (Firefox & modern Chrome/Edge) */
   scrollbar-width: thin;
-  scrollbar-color: #60a5fa #1e293b; /* thumb color | track color */
+  scrollbar-color: hsl(243, 75%, 65%) rgba(255, 255, 255, 0.06);
+  /* thumb color | track color */
 }
 
-    /* WebKit fallback (Safari & older Chrome/Edge) */
 .custom-scroll::-webkit-scrollbar {
   width: 8px;
 }
 
 .custom-scroll::-webkit-scrollbar-track {
-  background: #1e293b;
+  background: rgba(255, 255, 255, 0.06);
   border-radius: 10px;
 }
 
 .custom-scroll::-webkit-scrollbar-thumb {
-  background-color: #60a5fa;
+  background-color: hsl(243, 75%, 65%);
   border-radius: 10px;
 }
 
 .custom-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: #3b82f6;
+  background-color: hsl(243, 85%, 74%);
 }
 
 .custom-scroll::-webkit-scrollbar-thumb:active {
-  background-color: #2563eb; /* Darker blue when held, or use #60a5fa to keep it the same */
+  background-color: hsl(243, 75%, 56%);
+}
+
+/* Footer */
+.app-footer {
+  position: absolute;
+  font-size: 0.9rem;
+  bottom: 2rem;
+  color: white;
+  text-align: center;
+  left: 0;
+  right: 0;
+}
+
+.app-footer a {
+  color: hsl(243, 93%, 82%);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.app-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Responsive Adjustments */
+@media (max-height: 680px) {
+  .app-footer {
+    position: static;
+    margin-top: 2rem;
+  }
+}
+
+
+/* Browser Autofill Override */
+.task-input:-webkit-autofill,
+.task-input:-webkit-autofill:hover,
+.task-input:autofill {
+  -webkit-box-shadow: 0 0 0 1000px hsl(243, 46%, 15%) inset !important;
+  box-shadow: 0 0 0 1000px hsl(243, 46%, 15%) inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+  caret-color: hsl(243, 93%, 82%);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.task-input:-webkit-autofill:focus,
+.task-input:autofill:focus {
+  -webkit-box-shadow:
+    0 0 0 1000px hsl(243, 46%, 19%) inset,
+    0 0 0 3px hsla(243, 93%, 82%, 0.2),
+    0 0 18px hsla(243, 93%, 82%, 0.18) !important;
+  box-shadow:
+    0 0 0 1000px hsl(243, 46%, 19%) inset,
+    0 0 0 3px hsla(243, 93%, 82%, 0.2),
+    0 0 18px hsla(243, 93%, 82%, 0.18) !important;
+  border-color: hsla(243, 93%, 82%, 0.7);
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
 }
